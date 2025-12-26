@@ -37,7 +37,7 @@ async def create_journey(journey_request: CreateJourneyRequest,
         }
     
 async def report_anomaly(anomaly_request: AnomalyReportRequest,
-                         db=db_dependency):
+                         db:db_dependency):
     # Implementation for reporting an anomaly
     anomaly_instance = AnomalyReport(
         journey_id=anomaly_request.journey_id,
@@ -57,7 +57,7 @@ async def report_anomaly(anomaly_request: AnomalyReportRequest,
     
 
 async def update_journey_status(request: UpdateJourneyStatusRequest,
-                                db=db_dependency,
+                                db:db_dependency,
                                 journey_id: str = Path(..., description="The ID of the journey to update")):
     # Implementation for updating journey status
     journey = db.query(Journey).filter(Journey.id == journey_id).first()
@@ -79,7 +79,7 @@ async def update_journey_status(request: UpdateJourneyStatusRequest,
         }
     
     
-async def get_anomalies(db=db_dependency):
+async def get_anomalies(db:db_dependency):
     # Implementation for retrieving anomalies for a journey
     anomalies = db.query(AnomalyReport).all()
     return anomalies
